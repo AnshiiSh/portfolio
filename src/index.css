@@ -1,68 +1,202 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: 'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  overflow-y: scroll;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
   cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  border: none;
+  outline: none;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== SCROLLBAR — minimal ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(128, 128, 128, 0.45);
+}
+
+/* ===== SELECTION ===== */
+::selection {
+  background: rgba(129, 140, 248, 0.2);
+  color: inherit;
+}
+
+/* ===== Ambient background animations ===== */
+@keyframes ambientFloat0 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
   }
-  a:hover {
-    color: #747bff;
+
+  25% {
+    transform: translate(80px, -60px) scale(1.1);
   }
-  button {
-    background-color: #f9f9f9;
+
+  50% {
+    transform: translate(-40px, 40px) scale(0.92);
   }
+
+  75% {
+    transform: translate(60px, 80px) scale(1.05);
+  }
+}
+
+@keyframes ambientFloat1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate(-90px, 50px) scale(0.95);
+  }
+
+  50% {
+    transform: translate(60px, -70px) scale(1.08);
+  }
+
+  75% {
+    transform: translate(-40px, -30px) scale(1);
+  }
+}
+
+@keyframes ambientFloat2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(70px, 60px) scale(1.06);
+  }
+
+  66% {
+    transform: translate(-80px, -30px) scale(0.95);
+  }
+}
+
+@keyframes ambientFloat3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  30% {
+    transform: translate(-60px, -70px) scale(1.1);
+  }
+
+  60% {
+    transform: translate(50px, 50px) scale(0.93);
+  }
+}
+
+@keyframes meshShift {
+  0% {
+    background-position: 0% 0%;
+    filter: hue-rotate(0deg);
+  }
+
+  100% {
+    background-position: 100% 100%;
+    filter: hue-rotate(30deg);
+  }
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(-110vh) translateX(40px);
+    opacity: 0;
+  }
+}
+
+@keyframes beamSweep {
+
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translateY(50vh);
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0;
+  }
+}
+
+/* ===== Focus styles ===== */
+input:focus,
+textarea:focus {
+  border-color: rgba(129, 140, 248, 0.5) !important;
 }

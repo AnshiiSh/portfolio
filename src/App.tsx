@@ -1,53 +1,51 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import type { CSSProperties } from "react";
 
-/* -----------------------------------------------------------
-   CONFIG — personalize these
------------------------------------------------------------ */
+/* ============================================================
+   CONFIG
+============================================================ */
 const PROFILE = {
   name: "Mugdha Shukla",
-  role: "Data Science, Front-End Enthusiast",
-  tagline:
-    "I build intelligent, user-centric products—blending data, design, and detail.",
+  role: "Data Science & Front-End Developer",
+  tagline: "Building intelligent, user-centric products — blending data, design, and detail.",
   location: "India",
   email: "ac.mugdha14@gmail.com",
   phone: "+91-XXXXXXX164",
-  resumeUrl: "https://drive.google.com/drive/u/0/folders/1H2oQZ2FN9Z3XIZpQGEbmEb6WMSMLc9Ts", // put drive link or file path
+  resumeUrl: "https://drive.google.com/drive/u/0/folders/1H2oQZ2FN9Z3XIZpQGEbmEb6WMSMLc9Ts",
   social: {
     github: "https://github.com/AnshiiSh",
     linkedin: "https://www.linkedin.com/in/mugdha-shukla-03a5a025b/",
   },
-  profilePictureUrl: "/Passport_Photograph.jpg", // put image link or file path
+  profilePictureUrl: "/Passport_Photograph.jpg",
 };
 
 const TECH_SKILLS = [
-  { name: "Python", level: 85, tags: ["Pandas", "NumPy", "Scikit-learn"] },
-  { name: "Machine Learning", level: 80, tags: ["Classification", "XGBoost", "SVM"] },
-  { name: "Data Viz", level: 75, tags: ["Matplotlib", "Plotly"] },
-  { name: "SQL", level: 78, tags: ["Joins", "Window fns", "Indexes"] },
-  { name: "Django", level: 72, tags: ["REST", "ORM", "Auth"] },
-  { name: "JavaScript", level: 70, tags: ["ES6", "Fetch", "DOM"] },
-  { name: "React", level: 74, tags: ["Hooks", "State", "UI/UX"] },
-  { name: "Android/Kotlin", level: 60, tags: ["RecyclerView", "Retrofit", "Room"] },
+  { name: "Python", tags: ["Pandas", "NumPy", "Scikit-learn"] },
+  { name: "Machine Learning", tags: ["Classification", "XGBoost", "SVM"] },
+  { name: "Data Visualization", tags: ["Matplotlib", "Plotly"] },
+  { name: "SQL", tags: ["Joins", "Window fns", "Indexes"] },
+  { name: "Django", tags: ["REST", "ORM", "Auth"] },
+  { name: "JavaScript", tags: ["ES6", "Fetch", "DOM"] },
+  { name: "React", tags: ["Hooks", "State", "UI/UX"] },
+  { name: "Android / Kotlin", tags: ["RecyclerView", "Retrofit", "Room"] },
 ];
 
 const PROJECTS = [
   {
-    title: "FraudShield-FDS",
-    blurb:
-      "End-to-end fraud detection system with role-based dashboards, analytics, and ML models. Reduced false positives by 30%.",
+    title: "FraudShield — Fraud Detection System",
+    blurb: "End-to-end fraud detection system with role-based dashboards, analytics, and ML models. Reduced false positives by 30%.",
     points: [
       "Designed cyberpunk-styled UI with admin/analyst workflows",
       "Built evaluation suite: precision, recall, F1, ROC-AUC",
       "Feature engineering and model comparison for insights",
-      " Deployed with Docker, CI/CD, and monitoring",
+      "Deployed with Docker, CI/CD, and monitoring",
     ],
     pills: ["React", "Python", "scikit-learn", "Tailwind"],
     link: "#",
   },
   {
-    title: "PageTurner — Book Recommendation System",
-    blurb:
-      "Hybrid recommendation engine with a clean web UI; moving from rule-based to ML-driven suggestions.Created a sleek web interface for book discovery.",
+    title: "PageTurner — Book Recommendation",
+    blurb: "Hybrid recommendation engine with a clean web UI; moving from rule-based to ML-driven suggestions.",
     points: [
       "Simplified UI friction; building Django backend",
       "Explored content-based & collaborative signals",
@@ -57,22 +55,43 @@ const PROJECTS = [
     pills: ["Django", "Python", "React", "SQL"],
     link: "#",
   },
-    {
-    title: "VigilAir — AI Based Smart Airport Security System",
-    blurb:
-      " A comprehensive surveillance system with real-time monitoring capabilities. My role involved developing the backend infrastructure and integrating machine learning models for threat detection.",
+  {
+    title: "VigilAir — Smart Airport Security",
+    blurb: "AI-powered surveillance system with real-time monitoring capabilities and threat detection.",
     points: [
       "Developed robust backend using Django and Flask",
-      "Created the responsive dashboard UI with React and Tailwind CSS",
-      "Implemented motion detection algorithms with OpenCV and Python",
-      "Designed the user authenticationand role-based access control system",
+      "Created responsive dashboard UI with React and Tailwind CSS",
+      "Implemented motion detection algorithms with OpenCV",
+      "Designed user authentication and role-based access control",
     ],
     pills: ["Django", "WebRTC", "React", "OpenCV"],
+    link: "#",
+  },
+  {
+    title: "Avenir — AI Job Intelligence Platform",
+    blurb: "AI-powered job intelligence platform that helps students and early professionals become industry-ready.",
+    points: [
+      "AI-based career path recommendations and skill gap analysis",
+      "Resume evaluation with improvement suggestions using ML models",
+      "Personalized job recommendations based on user profiles",
+      "Dashboard for tracking skills, opportunities, and progress",
+    ],
+    pills: ["React", "Tailwind", "Django", "Python", "SQL", "AI/ML"],
     link: "#",
   },
 ];
 
 const EXPERIENCE = [
+  {
+    role: "Business Development Intern",
+    org: "VidhyaShala",
+    time: "Feb 2025 — Mar 2025",
+    bullets: [
+      "Researched market trends to identify growth opportunities",
+      "Assisted in creating pitch decks and client proposals",
+      "Collaborated with cross-functional teams to streamline outreach",
+    ],
+  },
   {
     role: "Student Mentor (Communication Domain)",
     org: "IEEE Mentorship Program",
@@ -82,993 +101,815 @@ const EXPERIENCE = [
       "Organized peer-learning circles and feedback sessions",
     ],
   },
-    {
-    role: "Business Development Intern",
-    org: "VidhyaShala ",
-    time: "Feb 2025-March 2025",
-    bullets: [
-      "Researched market trends to identify growth opportunities",
-      "Assisted in creating pitch decks and client proposals",
-      " Collaborated with cross-functional teams to streamline outreach",
-    ],
-  },
 ];
 
 const EDUCATION = [
   {
     degree: "BCA, Computer Applications",
     org: "Teerthanker Mahaveer University, Moradabad",
-    time: "2022— 2025",
+    time: "2022 — 2025",
     highlights: ["Data structures, DBMS, OOP, Android, Web Dev"],
-    cgpa: "8.79/10",
+    score: "CGPA: 8.79 / 10",
   },
   {
-    degree: "12th, PCM+CS",
+    degree: "12th, PCM + Computer Science",
     org: "Gandhi Nagar Public School, Moradabad",
     time: "2022",
     highlights: ["Took part in NCC and Cultural events"],
-    percentage: "60%",
+    score: "60%",
   },
   {
     degree: "10th",
     org: "Gandhi Nagar Public School, Moradabad",
     time: "2020",
-    highlights: ["Participated in Cricket and Badminton competitions"],
-    percentage: "81.2%",
+    highlights: ["Participated in Cricket and Badminton"],
+    score: "81.2%",
   },
 ];
 
-const SECTION_IDS = ["about", "skills", "projects", "experience", "education", "contact"];
+const CERTIFICATIONS = [
+  { title: "Python for Data Science", issuer: "NPTEL / Coursera", year: "2024" },
+  { title: "Machine Learning Foundations", issuer: "Online Certification", year: "2024" },
+  { title: "Web Development Bootcamp", issuer: "Self-paced", year: "2023" },
+];
 
-/* -----------------------------------------------------------
-   THEME CONFIG  (added id to fix light/dark checks)
------------------------------------------------------------ */
+const SECTION_IDS = ["about", "skills", "projects", "experience", "education", "certifications", "contact"];
+
+/* ============================================================
+   THEME — Clean & Subtle
+============================================================ */
 type Theme = {
-  id: string;
-  name: string;
-  background: string;
-  text: string;
-  subtleText: string;
-  cardBg: string;
-  navbarBg: string;
-  borderColor: string;
-  primary: string;
-  secondary: string;
-  secondaryText: string;
-  dotColor: string;
+  id: string; name: string;
+  bg: string; surface: string;
+  text: string; textSecondary: string; textMuted: string;
+  border: string; borderHover: string;
+  accent: string; accentSubtle: string;
+  nav: string; navBorder: string;
+  inputBg: string; inputBorder: string;
 };
 
 const themes: Record<string, Theme> = {
-  light: {
-    id: "light",
-    name: "Light",
-    background: "linear-gradient(to bottom right, #f4f7f9, #e2e8f0)",
-    text: "#2d3748",
-    subtleText: "#718096",
-    cardBg: "white",
-    navbarBg: "rgba(255, 255, 255, 0.8)",
-    borderColor: "#e2e8f0",
-    primary: "#4299e1",
-    secondary: "#edf2f7",
-    secondaryText: "#2d3748",
-    dotColor: "#2d3748",
-  },
   dark: {
-    id: "dark",
-    name: "Dark",
-    background: "linear-gradient(to bottom right, #1a202c, #2d3748)",
-    text: "#e2e8f0",
-    subtleText: "#a0aec0",
-    cardBg: "#2d3748",
-    navbarBg: "rgba(26, 32, 44, 0.8)",
-    borderColor: "#4a5568",
-    primary: "#4299e1",
-    secondary: "#4a5568",
-    secondaryText: "#e2e8f0",
-    dotColor: "#e2e8f0",
+    id: "dark", name: "Dark",
+    bg: "#111114", surface: "#1a1a1f",
+    text: "#e4e4e7", textSecondary: "#a1a1aa", textMuted: "#71717a",
+    border: "rgba(255,255,255,0.06)", borderHover: "rgba(255,255,255,0.12)",
+    accent: "#818cf8", accentSubtle: "rgba(129,140,248,0.08)",
+    nav: "rgba(17,17,20,0.8)", navBorder: "rgba(255,255,255,0.05)",
+    inputBg: "#1a1a1f", inputBorder: "rgba(255,255,255,0.08)",
   },
-  ocean: {
-    id: "ocean",
-    name: "Ocean Blue",
-    background: "linear-gradient(to bottom right, #ebf8ff, #bee3f8)",
-    text: "#2c5282",
-    subtleText: "#4299e1",
-    cardBg: "white",
-    navbarBg: "rgba(235, 248, 255, 0.8)",
-    borderColor: "#bee3f8",
-    primary: "#3182ce",
-    secondary: "#ebf8ff",
-    secondaryText: "#2b6cb0",
-    dotColor: "#3182ce",
-  },
-  forest: {
-    id: "forest",
-    name: "Forest Green",
-    background: "linear-gradient(to bottom right, #f0fff4, #c6f6d5)",
-    text: "#2f855a",
-    subtleText: "#48bb78",
-    cardBg: "white",
-    navbarBg: "rgba(240, 255, 244, 0.8)",
-    borderColor: "#c6f6d5",
-    primary: "#38a169",
-    secondary: "#f0fff4",
-    secondaryText: "#2f855a",
-    dotColor: "#38a169",
+  light: {
+    id: "light", name: "Light",
+    bg: "#fafafa", surface: "#ffffff",
+    text: "#18181b", textSecondary: "#52525b", textMuted: "#a1a1aa",
+    border: "rgba(0,0,0,0.06)", borderHover: "rgba(0,0,0,0.12)",
+    accent: "#6366f1", accentSubtle: "rgba(99,102,241,0.06)",
+    nav: "rgba(250,250,250,0.85)", navBorder: "rgba(0,0,0,0.05)",
+    inputBg: "#ffffff", inputBorder: "rgba(0,0,0,0.1)",
   },
 };
 
-/* -----------------------------------------------------------
+/* ============================================================
    HOOKS
------------------------------------------------------------ */
-const useTypewriter = (text:string, speed = 50) => {
-  const [displayText, setDisplayText] = useState("");
+============================================================ */
+const useInView = (threshold = 0.15) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
-    let i = 0;
-    const typingInterval = setInterval(() => {
-      if (i < text.length) {
-        setDisplayText(text.substring(0, i + 1));
-        i++;
-      } else {
-        clearInterval(typingInterval);
-      }
-    }, speed);
-    return () => clearInterval(typingInterval);
-  }, [text, speed]);
-  return displayText;
-};
-
-const useWindowSize = () => {
-  const [windowSize, setWindowSize] = useState<{ width: number | undefined; height: number | undefined }>({ 
-    width: undefined,
-    height: undefined 
-  });
-  useEffect(() => {
-    const handleResize = () =>
-      setWindowSize({ 
-        width: window.innerWidth || document.documentElement.clientWidth,
-        height: window.innerHeight || document.documentElement.clientHeight
-      });
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-  return windowSize;
-};
-
-const useScrollPosition = () => {
-  const [scrollPosition, setScrollPosition] = useState(0);
-  useEffect(() => {
-    const updatePosition = () => setScrollPosition(window.pageYOffset);
-    window.addEventListener("scroll", updatePosition, { passive: true });
-    updatePosition();
-    return () => window.removeEventListener("scroll", updatePosition);
-  }, []);
-  return scrollPosition;
-};
-
-const useActiveSection = (sectionIds: string[]) => {
-  const [activeSection, setActiveSection] = useState("");
- const observer = useRef<IntersectionObserver | null>(null);
-
-  useEffect(() => {
-      if (observer.current) observer.current.disconnect();
-    observer.current = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)?.target;
-        if (visible) setActiveSection(visible.id);
-      },
-      { rootMargin: "-50% 0px -50% 0px", threshold: 0.01 }
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setVisible(true); obs.unobserve(el); } },
+      { threshold }
     );
-
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-
-    if (observer.current) {
-      elements.forEach((el) => observer.current!.observe(el));
-    }
-
-    return () => {
-      if (observer.current) {
-        elements.forEach((el) => {
-          if (observer.current) observer.current.unobserve(el);
-        });
-        observer.current.disconnect();
-      }
-    };
-  }, [sectionIds]);
-
-  return activeSection;
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, visible };
 };
 
-// Custom hook for detecting screen orientation
-const useScreenOrientation = () => {
-  const [orientation, setOrientation] = useState<'portrait' | 'landscape'>(
-    window.matchMedia('(orientation: portrait)').matches ? 'portrait' : 'landscape'
-  );
-
+const useScrollY = () => {
+  const [y, setY] = useState(0);
   useEffect(() => {
-    const handleOrientationChange = (e: MediaQueryListEvent) => {
-      setOrientation(e.matches ? 'portrait' : 'landscape');
-    };
-
-    const mediaQuery = window.matchMedia('(orientation: portrait)');
-    mediaQuery.addEventListener('change', handleOrientationChange);
-
-    return () => {
-      mediaQuery.removeEventListener('change', handleOrientationChange);
-    };
+    const h = () => setY(window.scrollY);
+    window.addEventListener("scroll", h, { passive: true }); h();
+    return () => window.removeEventListener("scroll", h);
   }, []);
-
-  return orientation;
+  return y;
 };
 
-/* -----------------------------------------------------------
-   MAIN
------------------------------------------------------------ */
-export default function App() {
-  const [themeName, setThemeName] = useState<keyof typeof themes>("light");
-  const theme = themes[themeName] || themes.light;
-
-  const { width } = useWindowSize();
-  const scrollPosition = useScrollPosition();
-  const orientation = useScreenOrientation();
-  const isMobile = width !== undefined && width < 768;
-  const isTablet = width !== undefined && width >= 768 && width < 1024;
-  const isDesktop = width !== undefined && width >= 1024;
-  const currentStyles = styles(theme, isMobile, isTablet, isDesktop, orientation);
-  const activeSection = useActiveSection(SECTION_IDS);
-
+const useMediaQuery = (q: string) => {
+  const [m, setM] = useState(() => window.matchMedia(q).matches);
   useEffect(() => {
-    const styleTag = document.createElement("style");
-    styleTag.innerHTML = `
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap');
-      html { scroll-behavior: smooth; }
-      /* Prevent layout shift due to scrollbar on large desktops */
-      body { overflow-y: scroll; }
-    `;
-    document.head.appendChild(styleTag);
-    return () => {
-      document.head.removeChild(styleTag);
-    };
-  }, []);
+    const mql = window.matchMedia(q);
+    const h = (e: MediaQueryListEvent) => setM(e.matches);
+    mql.addEventListener("change", h);
+    return () => mql.removeEventListener("change", h);
+  }, [q]);
+  return m;
+};
 
+const useActiveSection = (ids: string[]) => {
+  const [active, setActive] = useState("");
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.find(e => e.isIntersecting)?.target;
+        if (vis) setActive(vis.id);
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0.01 }
+    );
+    ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
+  }, [ids]);
+  return active;
+};
+
+/* ============================================================
+   ANIMATED SECTION WRAPPER
+============================================================ */
+function AnimatedSection({ children, id, delay = 0, style }: {
+  children: React.ReactNode; id?: string; delay?: number; style?: CSSProperties;
+}) {
+  const { ref, visible } = useInView(0.08);
   return (
-    <div style={currentStyles.app}>
-      <Navbar
-        currentTheme={themeName}
-        setTheme={setThemeName}
-        availableThemes={Object.keys(themes)}
-        isMobile={isMobile}
-        activeSection={activeSection}
-      />
-      <Hero styles={currentStyles} />
-      <main style={currentStyles.mainContent}>
-        <About styles={currentStyles} />
-        <Skills styles={currentStyles} />
-        <Projects styles={currentStyles} />
-        <Experience styles={currentStyles} />
-        <Education styles={currentStyles} />
-        <Contact styles={currentStyles} />
-      </main>
-      <Footer styles={currentStyles} />
-      <ScrollToTopButton show={scrollPosition > 300} styles={currentStyles} />
+    <div ref={ref} id={id} style={{
+      ...style,
+      opacity: visible ? 1 : 0,
+      transform: visible ? "translateY(0)" : "translateY(24px)",
+      transition: `opacity 0.8s cubic-bezier(.16,1,.3,1) ${delay}s, transform 0.8s cubic-bezier(.16,1,.3,1) ${delay}s`,
+    }}>
+      {children}
     </div>
   );
 }
 
-/* -----------------------------------------------------------
-   SUB-COMPONENTS
------------------------------------------------------------ */
-function Navbar({ currentTheme, setTheme, availableThemes, isMobile, activeSection }: {
-  currentTheme: string;
-  setTheme: (theme: string) => void;
-  availableThemes: string[];
-  isMobile: boolean;
-  activeSection: string;
-}) {
-  const theme = themes[currentTheme as keyof typeof themes] || themes.light;
-  const { width } = useWindowSize();
-  const orientation = useScreenOrientation();
-  const isTablet = width !== undefined && width >= 768 && width < 1024;
-  const isDesktop = width !== undefined && width >= 1024;
-  const currentStyles = styles(theme, isMobile, isTablet, isDesktop, orientation);
-  const [menuOpen, setMenuOpen] = useState(false);
+/* ============================================================
+   AMBIENT BACKGROUND — visible animated atmosphere
+============================================================ */
+function AmbientBackground({ theme }: { theme: Theme }) {
+  const isDark = theme.id === "dark";
 
-  const NavLinks = () =>
-    SECTION_IDS.map((id) => (
-      <a
-        key={id}
-        href={`#${id}`}
-        style={
-          activeSection === id
-            ? { ...currentStyles.navLink, ...currentStyles.navLinkActive }
-            : currentStyles.navLink
-        }
-        onClick={() => setMenuOpen(false)}
-      >
-        {id.charAt(0).toUpperCase() + id.slice(1)}
-      </a>
-    ));
+  return (
+    <div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none", overflow: "hidden" }}>
+      {/* Animated gradient mesh — covers the full viewport */}
+      <div style={{
+        position: "absolute", inset: 0,
+        background: isDark
+          ? "radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99,102,241,0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 80% 80%, rgba(139,92,246,0.12) 0%, transparent 60%)"
+          : "radial-gradient(ellipse 80% 60% at 10% 20%, rgba(99,102,241,0.07) 0%, transparent 60%), radial-gradient(ellipse 60% 80% at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%)",
+        animation: "meshShift 20s ease-in-out infinite alternate",
+      }} />
+
+      {/* Large slow-drifting gradient orbs */}
+      {[
+        { size: 700, x: "-15%", y: "-10%", color: isDark ? "rgba(99,102,241,0.2)" : "rgba(99,102,241,0.1)", idx: 0, dur: 22 },
+        { size: 550, x: "55%", y: "15%", color: isDark ? "rgba(167,139,250,0.18)" : "rgba(167,139,250,0.08)", idx: 1, dur: 28 },
+        { size: 500, x: "20%", y: "55%", color: isDark ? "rgba(129,140,248,0.15)" : "rgba(129,140,248,0.07)", idx: 2, dur: 25 },
+        { size: 400, x: "75%", y: "65%", color: isDark ? "rgba(139,92,246,0.16)" : "rgba(139,92,246,0.07)", idx: 3, dur: 30 },
+      ].map((orb) => (
+        <div key={orb.idx} style={{
+          position: "absolute",
+          width: orb.size,
+          height: orb.size,
+          borderRadius: "50%",
+          background: `radial-gradient(circle, ${orb.color} 0%, transparent 70%)`,
+          left: orb.x,
+          top: orb.y,
+          animation: `ambientFloat${orb.idx} ${orb.dur}s ease-in-out infinite`,
+          filter: "blur(60px)",
+        }} />
+      ))}
+
+      {/* Faint dot grid overlay */}
+      <div style={{
+        position: "absolute", inset: 0,
+        backgroundImage: `radial-gradient(${isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)"} 1px, transparent 1px)`,
+        backgroundSize: "28px 28px",
+      }} />
+
+      {/* Floating particles — small dots drifting upward */}
+      {[...Array(12)].map((_, i) => (
+        <div key={`particle-${i}`} style={{
+          position: "absolute",
+          width: 2 + (i % 3),
+          height: 2 + (i % 3),
+          borderRadius: "50%",
+          background: isDark ? `rgba(129,140,248,${0.15 + (i % 4) * 0.08})` : `rgba(99,102,241,${0.1 + (i % 4) * 0.05})`,
+          left: `${5 + i * 8}%`,
+          bottom: `-${5 + (i % 5) * 3}%`,
+          animation: `particleRise ${14 + i * 2}s linear infinite`,
+          animationDelay: `${i * 1.5}s`,
+        }} />
+      ))}
+
+      {/* Horizontal light beam sweep */}
+      <div style={{
+        position: "absolute",
+        top: 0, left: 0, right: 0,
+        height: 200,
+        background: `linear-gradient(180deg, transparent, ${isDark ? "rgba(99,102,241,0.04)" : "rgba(99,102,241,0.02)"}, transparent)`,
+        animation: "beamSweep 8s ease-in-out infinite",
+      }} />
+    </div>
+  );
+}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+function Navbar({ themeName, setTheme, activeSection, isMobile }: {
+  themeName: string; setTheme: (t: string) => void; activeSection: string; isMobile: boolean;
+}) {
+  const theme = themes[themeName];
+  const scrollY = useScrollY();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const scrolled = scrollY > 50;
+
+  const navStyle: CSSProperties = {
+    position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+    background: scrolled ? theme.nav : "transparent",
+    backdropFilter: scrolled ? "blur(24px) saturate(1.2)" : "none",
+    WebkitBackdropFilter: scrolled ? "blur(24px) saturate(1.2)" : "none",
+    borderBottom: scrolled ? `1px solid ${theme.navBorder}` : "1px solid transparent",
+    transition: "all 0.4s ease",
+    padding: isMobile ? "0.8rem 1.2rem" : "0.8rem 2.5rem",
+  };
+
+  const linkBase: CSSProperties = {
+    textDecoration: "none", fontWeight: 500, fontSize: "0.85rem",
+    letterSpacing: "0.02em", textTransform: "capitalize",
+    padding: "0.4rem 0.75rem", borderRadius: "6px",
+    transition: "all 0.2s ease",
+  };
 
   return (
     <>
-      <nav style={currentStyles.navbar as React.CSSProperties} aria-label="Primary">
-        <div style={currentStyles.navbarContent}>
-          <a href="#" style={currentStyles.navLogo} aria-label="Home">
-            ✨ Mugdha
+      <nav style={navStyle} aria-label="Primary">
+        <div style={{ maxWidth: 1100, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <a href="#" style={{
+            fontFamily: "'Outfit', sans-serif", fontWeight: 700, fontSize: "1.15rem",
+            color: theme.text, textDecoration: "none", letterSpacing: "-0.02em",
+          }}>
+            Mugdha<span style={{ color: theme.accent }}>.</span>
           </a>
+
           {isMobile ? (
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label="Toggle menu"
-              aria-expanded={menuOpen}
-              style={currentStyles.hamburgerButton}
-            >
-              <span
-                style={{
-                  ...currentStyles.hamburgerLine,
-                  ...(menuOpen ? currentStyles.hamburgerLine1Open : {}),
-                }}
-              />
-              <span
-                style={{
-                  ...currentStyles.hamburgerLine,
-                  ...(menuOpen ? currentStyles.hamburgerLine2Open : {}),
-                }}
-              />
-              <span
-                style={{
-                  ...currentStyles.hamburgerLine,
-                  ...(menuOpen ? currentStyles.hamburgerLine3Open : {}),
-                }}
-              />
+            <button onClick={() => setMenuOpen(v => !v)} aria-label="Toggle menu" style={{
+              background: "transparent", padding: 8, display: "flex", flexDirection: "column", gap: 5,
+            }}>
+              <span style={{ width: 20, height: 1.5, background: theme.text, borderRadius: 2, transition: "all .3s", transform: menuOpen ? "rotate(45deg) translate(4px,4px)" : "none" }} />
+              <span style={{ width: 20, height: 1.5, background: theme.text, borderRadius: 2, transition: "all .3s", opacity: menuOpen ? 0 : 1 }} />
+              <span style={{ width: 20, height: 1.5, background: theme.text, borderRadius: 2, transition: "all .3s", transform: menuOpen ? "rotate(-45deg) translate(4px,-4px)" : "none" }} />
             </button>
           ) : (
-            <div style={currentStyles.navLinksContainer}>
-              <NavLinks />
-              <div style={currentStyles.themeSelector}>
-                {availableThemes.map((name) => (
-                  <button
-                    type="button"
-                    key={name}
-                    onClick={() => setTheme(name)}
-                    title={`Switch to ${themes[name as keyof typeof themes].name} theme`}
-                    aria-label={`Switch to ${themes[name as keyof typeof themes].name} theme`}
-                    style={{
-                      ...currentStyles.themeDot,
-                      backgroundColor: themes[name as keyof typeof themes].dotColor,
-                      border:
-                        currentTheme === name
-                          ? `2px solid ${themes[name as keyof typeof themes].primary}`
-                          : "2px solid transparent",
-                    }}
-                  />
-                ))}
-              </div>
-              <a
-                href={PROFILE.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
+            <div style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
+              {SECTION_IDS.map(id => (
+                <a key={id} href={`#${id}`} style={{
+                  ...linkBase,
+                  color: activeSection === id ? theme.accent : theme.textSecondary,
+                  background: activeSection === id ? theme.accentSubtle : "transparent",
+                }}>{id}</a>
+              ))}
+              <div style={{ width: 1, height: 20, background: theme.border, margin: "0 0.75rem" }} />
+              <button
+                onClick={() => setTheme(themeName === "dark" ? "light" : "dark")}
+                title={`Switch to ${themeName === "dark" ? "light" : "dark"} mode`}
                 style={{
-                  ...currentStyles.resumeButtonNav,
-                  pointerEvents: PROFILE.resumeUrl === "#" ? "none" : "auto",
-                  opacity: PROFILE.resumeUrl === "#" ? 0.6 : 1,
+                  width: 32, height: 32, borderRadius: "50%",
+                  background: theme.accentSubtle, border: `1px solid ${theme.border}`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "0.9rem", transition: "all .2s",
                 }}
               >
-                Resume
-              </a>
+                {themeName === "dark" ? "☀️" : "🌙"}
+              </button>
+              <a href={PROFILE.resumeUrl} target="_blank" rel="noreferrer" style={{
+                marginLeft: 8, padding: "0.45rem 1.1rem", borderRadius: 8,
+                background: theme.accent, color: "#fff",
+                fontWeight: 600, fontSize: "0.82rem", textDecoration: "none",
+                transition: "opacity .2s",
+              }}>Resume</a>
             </div>
           )}
         </div>
       </nav>
 
       {isMobile && (
-        <div
-          style={{
-            ...currentStyles.mobileMenu,
-            ...(menuOpen ? { transform: "translateY(0)" } : { transform: "translateY(-150%)" }),
-          }}
-        >
-          <NavLinks />
-          <div style={currentStyles.themeSelector}>
-            {availableThemes.map((name) => (
-              <button
-                type="button"
-                key={name}
-                onClick={() => {
-                  setTheme(name);
-                  setMenuOpen(false);
-                }}
-                title={`Switch to ${themes[name as keyof typeof themes].name} theme`}
-                aria-label={`Switch to ${themes[name as keyof typeof themes].name} theme`}
-                style={{
-                  ...currentStyles.themeDot,
-                  backgroundColor: themes[name as keyof typeof themes].dotColor,
-                  border:
-                    currentTheme === name
-                      ? `2px solid ${themes[name as keyof typeof themes].primary}`
-                      : "2px solid transparent",
-                }}
-              />
-            ))}
-          </div>
-          <a
-            href={PROFILE.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              ...currentStyles.resumeButtonNav,
-              pointerEvents: PROFILE.resumeUrl === "#" ? "none" : "auto",
-              opacity: PROFILE.resumeUrl === "#" ? 0.6 : 1,
-            }}
-          >
-            Resume
-          </a>
+        <div style={{
+          position: "fixed", inset: 0, zIndex: 99,
+          background: theme.bg, display: "flex", flexDirection: "column",
+          alignItems: "center", justifyContent: "center", gap: "1.5rem",
+          transition: "transform .35s cubic-bezier(.4,0,.2,1), opacity .35s",
+          transform: menuOpen ? "translateY(0)" : "translateY(-110%)",
+          opacity: menuOpen ? 1 : 0,
+        }}>
+          {SECTION_IDS.map(id => (
+            <a key={id} href={`#${id}`} onClick={() => setMenuOpen(false)}
+              style={{ ...linkBase, color: activeSection === id ? theme.accent : theme.text, fontSize: "1.1rem" }}>
+              {id}
+            </a>
+          ))}
+          <div style={{ width: 40, height: 1, background: theme.border, margin: "0.5rem 0" }} />
+          <button
+            onClick={() => { setTheme(themeName === "dark" ? "light" : "dark"); setMenuOpen(false); }}
+            style={{ background: theme.accentSubtle, border: `1px solid ${theme.border}`, borderRadius: 8, padding: "0.5rem 1.5rem", color: theme.text, fontWeight: 500 }}
+          >{themeName === "dark" ? "Light Mode" : "Dark Mode"}</button>
+          <a href={PROFILE.resumeUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)} style={{
+            padding: "0.5rem 2rem", borderRadius: 8, background: theme.accent, color: "#fff", fontWeight: 600, textDecoration: "none",
+          }}>Resume</a>
         </div>
       )}
     </>
   );
 }
 
-function ScrollToTopButton({ show, styles }: { show: boolean; styles: any }) {
-  return (
-    <button
-      type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      aria-label="Scroll to top"
-      style={{ ...styles.scrollToTop, ...(show ? styles.scrollToTopShow : {}) }}
-    >
-      ↑
-    </button>
-  );
-}
+/* ============================================================
+   HERO — Clean and minimal
+============================================================ */
+function Hero({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => { setTimeout(() => setLoaded(true), 100); }, []);
 
-function Hero({ styles }: { styles: any }) {
-  const animatedTagline = useTypewriter(PROFILE.tagline);
-  const [isLoaded, setIsLoaded] = useState(false);
-  useEffect(() => setIsLoaded(true), []);
   return (
-    <section style={styles.heroSectionContainer} id="home" aria-label="Hero">
-      <div style={styles.heroGrid}>
-        <div style={{ ...styles.heroTextContainer, ...(isLoaded ? styles.heroTextLoaded : {}) }}>
-          <div style={styles.heroBadge}>🚀 Open for Internships & Collabs</div>
-          <h1 style={styles.heroTitle}>Hi, I'm {PROFILE.name}.</h1>
-          <p style={styles.heroSubtitle}>
-            {PROFILE.role} — {animatedTagline}
+    <section id="home" style={{
+      minHeight: "100vh", display: "flex", alignItems: "center",
+      position: "relative", zIndex: 1,
+      padding: isMobile ? "7rem 1.2rem 3rem" : "0 2.5rem",
+    }}>
+      <div style={{
+        maxWidth: 1100, margin: "0 auto", width: "100%",
+        display: "flex", flexDirection: isMobile ? "column-reverse" : "row",
+        alignItems: "center", gap: isMobile ? "2.5rem" : "5rem",
+      }}>
+        {/* Text */}
+        <div style={{
+          flex: 2, textAlign: isMobile ? "center" : "left",
+          opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)",
+          transition: "all 1s cubic-bezier(.16,1,.3,1)",
+        }}>
+          <p style={{
+            fontSize: "0.85rem", fontWeight: 500, letterSpacing: "0.08em",
+            textTransform: "uppercase", color: theme.accent, marginBottom: "1rem",
+          }}>
+            Open for opportunities
           </p>
-          <div style={styles.heroButtons}>
-            <a href="#projects" style={styles.buttonPrimary}>
-              View Projects
-            </a>
-            <a href="#contact" style={styles.buttonSecondary}>
-              Contact Me
-            </a>
-          </div>
-          <div style={styles.socialLinksContainer}>
-            <a href={PROFILE.social.github} target="_blank" rel="noreferrer" style={styles.socialLink}>
-              GitHub
-            </a>
-            <a href={PROFILE.social.linkedin} target="_blank" rel="noreferrer" style={styles.socialLink}>
-              LinkedIn
-            </a>
-          </div>
-        </div>
-        <div style={{ ...styles.heroImageContainer, ...(isLoaded ? styles.heroImageLoaded : {}) }}>
-          <img src={PROFILE.profilePictureUrl} alt="Mugdha Shukla" style={styles.heroImage} />
-        </div>
-      </div>
-    </section>
-  );
-}
 
-function About({ styles }: { styles: any }) {
-  return (
-    <section id="about" style={styles.section} aria-label="About">
-      <h2 style={styles.sectionTitle}>About Me</h2>
-      <div style={{ ...styles.card, padding: "2rem", lineHeight: 1.6 }}>
-        <p>
-          Hello! I’m <strong>Mugdha Shukla</strong>, a <strong>BCA graduate</strong> with a deep passion for
-          technology and continuous learning.
-        </p>
-        <p>
-          I have hands-on experience in <strong>Web Development, Android Development, AI/ML, and Data Science</strong>.
-          I enjoy turning ideas into reality through code, from designing frontends to building intelligent systems.
-        </p>
-        <p>
-          Outside of coding, I am an avid reader and a <strong>student mentor</strong> in the IEEE mentorship program,
-          where I guide peers in communication and soft skills.
-        </p>
-        <p>
-          Currently, I’m preparing for the <strong>AFCAT and SSC Level Civil Examination</strong> (2026), aiming to combine
-          my technical knowledge with public service to build impactful solutions for society.
-        </p>
-      </div>
-    </section>
-  );
-}
+          <h1 style={{
+            fontFamily: "'Outfit', sans-serif",
+            fontSize: isMobile ? "2.2rem" : "3.5rem",
+            fontWeight: 700, lineHeight: 1.1,
+            margin: "0 0 1.2rem",
+            color: theme.text, letterSpacing: "-0.03em",
+          }}>
+            Hi, I'm Mugdha Shukla.
+          </h1>
 
-function SkillCard({ skill, styles }: { skill: typeof TECH_SKILLS[0]; styles: any }) {
-  const [isHovered, setIsHovered] = useState(false);
-  return (
-    <div
-      style={isHovered ? { ...styles.card, ...styles.cardHover } : styles.card}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <h3 style={styles.skillTitle}>{skill.name}</h3>
-      <p style={styles.skillTags}>{skill.tags.join(" • ")}</p>
-      <div style={styles.progressContainer}>
-        <div style={{ ...styles.progressBar, width: `${skill.level}%` }} />
-      </div>
-      <p style={styles.progressText}>{skill.level}%</p>
-    </div>
-  );
-}
-
-function Skills({ styles }: { styles: any }) {
-  return (
-    <section id="skills" style={styles.section} aria-label="Skills">
-      <h2 style={styles.sectionTitle}>Technical Skills</h2>
-      <div style={styles.skillsGrid}>
-        {TECH_SKILLS.map((s) => (
-          <SkillCard key={s.name} skill={s} styles={styles} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function ProjectCard({ project, styles }: { project: typeof PROJECTS[0]; styles: any }) {
-  const [isHovered, setIsHovered] = useState(false);
-  return (
-    <div
-      style={isHovered ? { ...styles.card, ...styles.cardHover } : styles.card}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <h3 style={styles.projectTitle}>{project.title}</h3>
-      <p style={styles.projectBlurb}>{project.blurb}</p>
-      <ul style={styles.projectPoints}>
-        {project.points.map((pt: string, i: number) => (
-          <li key={i}>{pt}</li>
-        ))}
-      </ul>
-      <div style={styles.pillsContainer}>
-        {project.pills.map((tag: string) => (
-          <span key={tag} style={styles.pill}>
-            {tag}
-          </span>
-        ))}
-      </div>
-      <a href={project.link} target="_blank" rel="noreferrer" style={styles.projectLink}>
-        View Details →
-      </a>
-    </div>
-  );
-}
-
-function Projects({ styles }: { styles: any }) {
-  return (
-    <section id="projects" style={styles.section} aria-label="Projects">
-      <h2 style={styles.sectionTitle}>Projects</h2>
-      <div style={styles.projectsGrid}>
-        {PROJECTS.map((p) => (
-          <ProjectCard key={p.title} project={p} styles={styles} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Experience({ styles }: { styles: any }) {
-  return (
-    <section id="experience" style={styles.section} aria-label="Experience">
-      <h2 style={styles.sectionTitle}>Experience</h2>
-      <div style={styles.card}>
-        {EXPERIENCE.map((e) => (
-          <div key={e.role}>
-            <h3 style={styles.expTitle}>{e.role}</h3>
-            <p style={styles.expOrg}>
-              {e.org} • {e.time}
-            </p>
-            <ul style={styles.expPoints}>
-              {e.bullets.map((b: string, i: number) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Education({ styles }: { styles: any }) {
-  return (
-    <section id="education" style={styles.section} aria-label="Education">
-      <h2 style={styles.sectionTitle}>Education</h2>
-      <div style={styles.card}>
-        {EDUCATION.map((ed) => (
-          <div key={ed.degree}>
-            <h3 style={styles.eduDegree}>{ed.degree}</h3>
-            <p style={styles.eduOrg}>
-              {ed.org} {ed.time}
-            </p>
-            <p style={styles.eduHighlights}>
-              <strong>Key Courses:</strong> {ed.highlights.join(", ")}
-            </p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function Contact({ styles }: { styles: any }) {
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    console.log("Form submitted (demo only)");
-  }
-  return (
-    <section id="contact" style={styles.section} aria-label="Contact">
-      <h2 style={styles.sectionTitle}>Contact</h2>
-      <div style={{ ...styles.card, ...styles.contactCard }}>
-        <div style={styles.contactInfo}>
-          <p>
-            Let's build something together! Whether you have a project in mind or just want to say hi, feel free to
-            reach out.
+          <p style={{
+            fontSize: isMobile ? "1rem" : "1.15rem", color: theme.textSecondary,
+            lineHeight: 1.7, maxWidth: 520,
+            margin: isMobile ? "0 auto 2rem" : "0 0 2rem",
+          }}>
+            {PROFILE.tagline}
           </p>
-          <a href={`mailto:${PROFILE.email}`} style={styles.contactLink}>
-            📧 {PROFILE.email}
-          </a>
-          <a href={PROFILE.social.github} target="_blank" rel="noreferrer" style={styles.contactLink}>
-            🔗 GitHub
-          </a>
-          <a href={PROFILE.social.linkedin} target="_blank" rel="noreferrer" style={styles.contactLink}>
-            🔗 LinkedIn
-          </a>
+
+          <div style={{
+            display: "flex", gap: "0.75rem", flexWrap: "wrap",
+            justifyContent: isMobile ? "center" : "flex-start",
+          }}>
+            <a href="#projects" style={{
+              padding: "0.7rem 1.5rem", borderRadius: 8, fontWeight: 600,
+              background: theme.accent, color: "#fff",
+              textDecoration: "none", fontSize: "0.9rem",
+              transition: "opacity .2s",
+            }}>View Projects</a>
+            <a href="#contact" style={{
+              padding: "0.7rem 1.5rem", borderRadius: 8, fontWeight: 600,
+              background: "transparent", color: theme.text,
+              border: `1px solid ${theme.border}`, textDecoration: "none",
+              fontSize: "0.9rem", transition: "all .2s",
+            }}>Contact Me</a>
+          </div>
+
+          <div style={{
+            marginTop: "2rem", display: "flex", gap: "1.2rem",
+            justifyContent: isMobile ? "center" : "flex-start",
+          }}>
+            {[
+              { label: "GitHub", url: PROFILE.social.github },
+              { label: "LinkedIn", url: PROFILE.social.linkedin },
+            ].map(s => (
+              <a key={s.label} href={s.url} target="_blank" rel="noreferrer" style={{
+                color: theme.textMuted, textDecoration: "none", fontWeight: 500,
+                fontSize: "0.85rem", transition: "color .2s",
+                borderBottom: `1px solid ${theme.border}`, paddingBottom: 2,
+              }}>
+                {s.label} ↗
+              </a>
+            ))}
+          </div>
         </div>
-        <form style={styles.contactForm} onSubmit={handleSubmit}>
-          <input type="text" placeholder="Your Name" style={styles.input} required />
-          <input type="email" placeholder="Your Email" style={styles.input} required />
-          <textarea placeholder="Your Message" rows={4} style={styles.textarea} required />
-          <button type="submit" style={styles.buttonPrimary}>
-            Send Message
-          </button>
+
+        {/* Photo */}
+        <div style={{
+          flex: 1, display: "flex", justifyContent: "center",
+          opacity: loaded ? 1 : 0, transform: loaded ? "scale(1)" : "scale(0.95)",
+          transition: "all 1s cubic-bezier(.16,1,.3,1) 0.15s",
+        }}>
+          <img src={PROFILE.profilePictureUrl} alt={PROFILE.name} style={{
+            width: isMobile ? 180 : 280, height: isMobile ? 180 : 280,
+            borderRadius: "50%", objectFit: "cover",
+            border: `2px solid ${theme.border}`,
+            filter: "grayscale(10%)",
+          }} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================================================
+   SECTION TITLE
+============================================================ */
+function SectionTitle({ children, theme, isMobile }: { children: string; theme: Theme; isMobile: boolean }) {
+  return (
+    <h2 style={{
+      fontFamily: "'Outfit', sans-serif",
+      fontSize: isMobile ? "1.6rem" : "2rem",
+      fontWeight: 700, textAlign: "left",
+      color: theme.text, letterSpacing: "-0.02em",
+      marginBottom: isMobile ? "1.5rem" : "2rem",
+      paddingBottom: "0.75rem",
+      borderBottom: `1px solid ${theme.border}`,
+    }}>{children}</h2>
+  );
+}
+
+/* ============================================================
+   CARD HELPER
+============================================================ */
+function card(theme: Theme): CSSProperties {
+  return {
+    background: theme.surface,
+    borderRadius: 12,
+    border: `1px solid ${theme.border}`,
+    padding: "1.5rem",
+    transition: "border-color 0.3s ease, box-shadow 0.3s ease",
+  };
+}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+function About({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="about" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>About</SectionTitle>
+      <div style={{ ...card(theme), lineHeight: 1.8, maxWidth: 760 }}>
+        <p style={{ marginBottom: "1rem", color: theme.textSecondary }}>
+          Hello! I'm <strong style={{ color: theme.text }}>Mugdha Shukla</strong>, a BCA graduate with a deep passion for technology and continuous learning.
+        </p>
+        <p style={{ marginBottom: "1rem", color: theme.textSecondary }}>
+          I have hands-on experience in <strong style={{ color: theme.text }}>Web Development, Android Development, AI/ML, and Data Science</strong>. I enjoy turning ideas into reality through code — from designing frontends to building intelligent systems.
+        </p>
+        <p style={{ marginBottom: "1rem", color: theme.textSecondary }}>
+          Outside of coding, I am an avid reader and a student mentor in the IEEE mentorship program, where I guide peers in communication and soft skills.
+        </p>
+        <p style={{ color: theme.textSecondary }}>
+          Currently, I'm preparing for the AFCAT and SSC Level Civil Examination (2026), aiming to combine my technical knowledge with public service.
+        </p>
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   SKILLS
+============================================================ */
+function Skills({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="skills" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Skills</SectionTitle>
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr 1fr" : "repeat(4, 1fr)",
+        gap: isMobile ? "0.75rem" : "1rem",
+      }}>
+        {TECH_SKILLS.map((s, i) => {
+          const { ref, visible } = useInView(0.1);
+          return (
+            <div key={s.name} ref={ref} style={{
+              ...card(theme), textAlign: "center",
+              padding: isMobile ? "1rem 0.75rem" : "1.25rem",
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(16px)",
+              transition: `all 0.6s cubic-bezier(.16,1,.3,1) ${i * 0.05}s`,
+            }}>
+              <h3 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 600, color: theme.text }}>{s.name}</h3>
+              <p style={{ fontSize: "0.75rem", color: theme.textMuted, marginTop: "0.5rem", lineHeight: 1.5 }}>
+                {s.tags.join(" · ")}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   PROJECTS
+============================================================ */
+function Projects({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="projects" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Projects</SectionTitle>
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: isMobile ? "1rem" : "1.25rem",
+      }}>
+        {PROJECTS.map((p, i) => {
+          const { ref, visible } = useInView(0.1);
+          return (
+            <div key={p.title} ref={ref} style={{
+              ...card(theme), display: "flex", flexDirection: "column",
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(20px)",
+              transition: `all 0.7s cubic-bezier(.16,1,.3,1) ${i * 0.08}s`,
+            }}>
+              <h3 style={{ margin: "0 0 0.5rem", fontSize: "1.05rem", fontWeight: 600, color: theme.text }}>
+                {p.title}
+              </h3>
+              <p style={{ fontSize: "0.88rem", color: theme.textSecondary, lineHeight: 1.6, marginBottom: "0.75rem" }}>
+                {p.blurb}
+              </p>
+              <ul style={{
+                paddingLeft: 16, fontSize: "0.82rem", color: theme.textMuted,
+                lineHeight: 1.7, flex: 1, margin: 0,
+              }}>
+                {p.points.map((pt, j) => <li key={j} style={{ marginBottom: "0.2rem" }}>{pt}</li>)}
+              </ul>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: "1rem" }}>
+                {p.pills.map(pill => (
+                  <span key={pill} style={{
+                    background: theme.accentSubtle, color: theme.accent,
+                    padding: "0.2rem 0.6rem", borderRadius: 6,
+                    fontSize: "0.72rem", fontWeight: 500,
+                    border: `1px solid ${theme.border}`,
+                  }}>{pill}</span>
+                ))}
+              </div>
+              {p.link !== "#" && (
+                <a href={p.link} target="_blank" rel="noreferrer" style={{
+                  display: "inline-block", marginTop: "0.75rem",
+                  color: theme.accent, fontWeight: 500, fontSize: "0.85rem",
+                  textDecoration: "none",
+                }}>
+                  View Details →
+                </a>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   EXPERIENCE — Clean timeline
+============================================================ */
+function Experience({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="experience" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Experience</SectionTitle>
+      <div style={{ maxWidth: 760, display: "flex", flexDirection: "column", gap: "1rem" }}>
+        {EXPERIENCE.map((exp, i) => {
+          const { ref, visible } = useInView(0.15);
+          return (
+            <div key={exp.role} ref={ref} style={{
+              ...card(theme),
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(16px)",
+              transition: `all 0.6s cubic-bezier(.16,1,.3,1) ${i * 0.1}s`,
+            }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
+                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: theme.text }}>{exp.role}</h3>
+                <span style={{ fontSize: "0.78rem", color: theme.textMuted, fontWeight: 500 }}>{exp.time}</span>
+              </div>
+              <p style={{ color: theme.accent, fontSize: "0.82rem", fontWeight: 500, margin: "0.25rem 0 0.75rem" }}>
+                {exp.org}
+              </p>
+              <ul style={{ paddingLeft: 16, fontSize: "0.85rem", color: theme.textSecondary, lineHeight: 1.7, margin: 0 }}>
+                {exp.bullets.map((b, j) => <li key={j}>{b}</li>)}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   EDUCATION
+============================================================ */
+function Education({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="education" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Education</SectionTitle>
+      <div style={{ maxWidth: 760, display: "flex", flexDirection: "column", gap: "1rem" }}>
+        {EDUCATION.map((ed, i) => {
+          const { ref, visible } = useInView(0.15);
+          return (
+            <div key={ed.degree} ref={ref} style={{
+              ...card(theme),
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(16px)",
+              transition: `all 0.6s cubic-bezier(.16,1,.3,1) ${i * 0.1}s`,
+            }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", flexWrap: "wrap", gap: "0.5rem" }}>
+                <h3 style={{ margin: 0, fontSize: "1rem", fontWeight: 600, color: theme.text }}>{ed.degree}</h3>
+                <span style={{ fontSize: "0.78rem", color: theme.textMuted, fontWeight: 500 }}>{ed.time}</span>
+              </div>
+              <p style={{ color: theme.accent, fontSize: "0.82rem", fontWeight: 500, margin: "0.25rem 0 0.4rem" }}>
+                {ed.org}
+              </p>
+              <p style={{ color: theme.textSecondary, fontSize: "0.82rem", margin: "0.2rem 0" }}>
+                {ed.score}
+              </p>
+              <p style={{ color: theme.textMuted, fontSize: "0.8rem", margin: 0 }}>
+                {ed.highlights.join(", ")}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   CERTIFICATIONS
+============================================================ */
+function Certifications({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  return (
+    <AnimatedSection id="certifications" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Certifications</SectionTitle>
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "repeat(3, 1fr)",
+        gap: "1rem", maxWidth: 760,
+      }}>
+        {CERTIFICATIONS.map((c, i) => {
+          const { ref, visible } = useInView(0.15);
+          return (
+            <div key={c.title} ref={ref} style={{
+              ...card(theme),
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(16px)",
+              transition: `all 0.5s cubic-bezier(.16,1,.3,1) ${i * 0.08}s`,
+            }}>
+              <h3 style={{ fontSize: "0.9rem", fontWeight: 600, color: theme.text, margin: "0 0 0.25rem" }}>
+                {c.title}
+              </h3>
+              <p style={{ fontSize: "0.78rem", color: theme.textSecondary, margin: 0 }}>{c.issuer}</p>
+              <p style={{ fontSize: "0.72rem", color: theme.textMuted, marginTop: "0.3rem" }}>{c.year}</p>
+            </div>
+          );
+        })}
+      </div>
+    </AnimatedSection>
+  );
+}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+function Contact({ theme, isMobile }: { theme: Theme; isMobile: boolean }) {
+  const handleSubmit = useCallback((e: React.FormEvent) => { e.preventDefault(); alert("Message sent! (Demo)"); }, []);
+
+  const inputStyle: CSSProperties = {
+    padding: "0.75rem 0.9rem", borderRadius: 8,
+    border: `1px solid ${theme.inputBorder}`,
+    background: theme.inputBg, color: theme.text,
+    fontSize: "0.88rem", fontFamily: "inherit", outline: "none",
+    transition: "border-color .2s",
+  };
+
+  return (
+    <AnimatedSection id="contact" style={{ padding: isMobile ? "3rem 0" : "5rem 0" }}>
+      <SectionTitle theme={theme} isMobile={isMobile}>Contact</SectionTitle>
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
+        gap: "2rem", maxWidth: 760,
+      }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <p style={{ color: theme.textSecondary, lineHeight: 1.7, fontSize: "0.9rem" }}>
+            Let's build something together. Whether you have a project in mind or just want to say hi, feel free to reach out.
+          </p>
+          {[
+            { label: PROFILE.email, href: `mailto:${PROFILE.email}` },
+            { label: "GitHub", href: PROFILE.social.github },
+            { label: "LinkedIn", href: PROFILE.social.linkedin },
+          ].map(c => (
+            <a key={c.label} href={c.href} target="_blank" rel="noreferrer" style={{
+              display: "flex", alignItems: "center",
+              color: theme.text, textDecoration: "none", fontWeight: 500,
+              padding: "0.6rem 0.9rem", borderRadius: 8, fontSize: "0.85rem",
+              background: theme.accentSubtle, border: `1px solid ${theme.border}`,
+              transition: "border-color .2s",
+            }}>
+              {c.label}
+            </a>
+          ))}
+        </div>
+        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+          <input type="text" placeholder="Your Name" required style={inputStyle} />
+          <input type="email" placeholder="Your Email" required style={inputStyle} />
+          <textarea placeholder="Your Message" rows={4} required style={{ ...inputStyle, resize: "vertical" }} />
+          <button type="submit" style={{
+            padding: "0.7rem 1.5rem", borderRadius: 8, fontWeight: 600,
+            background: theme.accent, color: "#fff",
+            fontSize: "0.85rem", transition: "opacity .2s",
+          }}>Send Message</button>
         </form>
       </div>
-    </section>
+    </AnimatedSection>
   );
 }
 
-function Footer({ styles }: { styles: any }) {
+/* ============================================================
+   FOOTER
+============================================================ */
+function Footer({ theme }: { theme: Theme }) {
   return (
-    <footer style={styles.footer}>
-      <p>© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
+    <footer style={{
+      textAlign: "center", padding: "2.5rem 1rem",
+      borderTop: `1px solid ${theme.border}`, color: theme.textMuted,
+      fontSize: "0.8rem", marginTop: "2rem",
+    }}>
+      <p>Designed & Built by <span style={{ color: theme.text, fontWeight: 500 }}>{PROFILE.name}</span></p>
+      <p style={{ marginTop: 4 }}>© {new Date().getFullYear()}</p>
     </footer>
   );
 }
 
-/* -----------------------------------------------------------
-   STYLES  (desktop fit, wider max width, gradient background)
------------------------------------------------------------ */
-const styles = (theme: Theme, isMobile: boolean, isTablet: boolean = false, _isDesktop: boolean = false, orientation: 'portrait' | 'landscape' = 'portrait') => ({
-  app: {
-    fontFamily:
-      '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-    color: theme.text,
-    background: theme.background, // use background for gradients
-    minHeight: "100vh",
-  },
-  // Responsive container with better breakpoints
-  mainContent: {
-    maxWidth: isMobile ? "100%" : isTablet ? "min(1100px, 96vw)" : "min(1400px, 94vw)",
-    margin: "0 auto",
-    padding: isMobile ? "1.5rem 1rem" : isTablet ? "2rem 2rem" : "2rem 2rem",
-  },
-  navbar: {
-    background: theme.navbarBg,
-    WebkitBackdropFilter: "blur(10px)",
-    backdropFilter: "blur(10px)",
-    borderBottom: `1px solid ${theme.borderColor}`,
-    padding: isMobile ? "0.75rem 1rem" : isTablet ? "1rem 1.5rem" : "1rem 3rem",
-    position: "sticky" as const,
-    top: 0,
-    zIndex: 10,
-  },
-  navbarContent: {
-    maxWidth: isMobile ? "100%" : isTablet ? "min(1100px, 96vw)" : "min(1400px, 94vw)",
-    margin: "0 auto",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  navLogo: { fontWeight: 900, fontSize: "1.25rem", textDecoration: "none", color: theme.text },
-  navLinksContainer: { display: "flex", alignItems: "center", gap: "1.5rem" },
-  navLink: {
-    textDecoration: "none",
-    color: theme.subtleText,
-    fontWeight: 600,
-    letterSpacing: "0.2px",
-    padding: "0.5rem 0",
-    borderBottom: "2px solid transparent",
-    transition: "color .2s, border-bottom .2s",
-  },
-  navLinkActive: { color: theme.primary, borderBottom: `2px solid ${theme.primary}` },
-  resumeButtonNav: {
-    textDecoration: "none",
-    color: "white",
-    backgroundColor: theme.primary,
-    padding: "0.55rem 1rem",
-    borderRadius: "999px",
-    fontWeight: 700,
-  },
-  themeSelector: { display: "flex", alignItems: "center", gap: "0.5rem", marginLeft: "0.5rem" },
-  themeDot: { width: 18, height: 18, borderRadius: "50%", cursor: "pointer" },
-  hamburgerButton: {
-    background: "transparent",
-    border: "none",
-    cursor: "pointer",
-    display: "flex",
-    flexDirection: "column" as const,
-    gap: 4,
-    zIndex: 100,
-  },
-  hamburgerLine: { width: 22, height: 2, backgroundColor: theme.text, borderRadius: 2, transition: "all .3s" },
-  hamburgerLine1Open: { transform: "rotate(45deg) translate(5px, 5px)" },
-  hamburgerLine2Open: { opacity: 0 },
-  hamburgerLine3Open: { transform: "rotate(-45deg) translate(5px, -5px)" },
-  mobileMenu: {
-    position: 'fixed' as const,
-    inset: 0,
-    backgroundColor: theme.cardBg,
-    zIndex: 5,
-    display: "flex",
-    flexDirection: "column" as const,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: "2rem",
-    transition: "transform .3s",
-  },
+/* ============================================================
+   SCROLL TO TOP
+============================================================ */
+function ScrollToTop({ show, theme }: { show: boolean; theme: Theme }) {
+  return (
+    <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Scroll to top"
+      style={{
+        position: "fixed", bottom: 24, right: 24, width: 40, height: 40,
+        borderRadius: 8, background: theme.surface,
+        color: theme.text, fontSize: 16,
+        display: "flex", alignItems: "center", justifyContent: "center",
+        border: `1px solid ${theme.border}`,
+        opacity: show ? 1 : 0, transform: show ? "translateY(0)" : "translateY(60px)",
+        transition: "all .3s ease", zIndex: 1000,
+      }}>↑</button>
+  );
+}
 
-  section: { padding: isMobile ? "2rem 0" : isTablet ? "3.5rem 0" : "5rem 0" },
+/* ============================================================
+   APP
+============================================================ */
+export default function App() {
+  const [themeName, setThemeName] = useState<string>("dark");
+  const theme = themes[themeName] || themes.dark;
+  const scrollY = useScrollY();
+  const isMobile = useMediaQuery("(max-width: 768px)");
+  const activeSection = useActiveSection(SECTION_IDS);
 
-  heroSectionContainer: {
-    display: "flex",
-    alignItems: "center",
-    minHeight: `calc(100vh - ${isMobile ? 60 : isTablet ? 68 : 72}px)`,
-    padding: isMobile ? "2rem 0" : isTablet ? "2.5rem 0" : "0",
-  },
-  sectionTitle: {
-    fontSize: isMobile ? "2rem" : isTablet ? "2.4rem" : "2.8rem",
-    textAlign: "center" as const,
-    marginBottom: isMobile ? "1.5rem" : "2rem",
-    fontWeight: 900,
-    letterSpacing: "-0.5px",
-  },
-  heroGrid: {
-    display: "flex",
-    flexDirection: (isMobile && orientation === 'portrait') ? "column-reverse" : "row" as const,
-    gap: isMobile ? "2rem" : isTablet ? "3rem" : "4rem",
-    alignItems: "center",
-    justifyContent: "space-between",
-    width: isMobile ? "100%" : isTablet ? "min(1100px, 96vw)" : "min(1400px, 94vw)",
-    margin: "0 auto",
-    padding: isMobile ? "0 1rem" : isTablet ? "0 2rem" : "0 2rem",
-    flexWrap: (orientation === 'landscape' && isMobile) ? "wrap" : "nowrap" as const,
-  },
-  heroTextContainer: {
-    flex: orientation === 'landscape' && isMobile ? 1 : 2,
-    opacity: 0,
-    transform: "translateY(20px)",
-    transition: "opacity .6s ease-out, transform .6s ease-out",
-    textAlign: (isMobile && orientation === 'portrait') ? "center" : "left" as const,
-    width: orientation === 'landscape' && isMobile ? "50%" : "auto",
-  },
-  heroTextLoaded: { opacity: 1, transform: "translateY(0)" },
-  heroBadge: {
-    display: "inline-block",
-    backgroundColor: theme.secondary,
-    color: theme.secondaryText,
-    padding: "0.5rem 1rem",
-    borderRadius: "999px",
-    fontSize: "0.9rem",
-    fontWeight: 600,
-  },
-  heroTitle: {
-    fontSize: isMobile ? "2.2rem" : isTablet ? "3.2rem" : "4.5rem",
-    fontWeight: 900,
-    margin: "1rem 0",
-    color: theme.primary,
-    lineHeight: 1.1,
-  },
-  heroSubtitle: { 
-    fontSize: isMobile ? "1rem" : isTablet ? "1.1rem" : "1.2rem", 
-    color: theme.subtleText, 
-    minHeight: isMobile ? 32 : 40,
-    lineHeight: 1.4
-  },
-  heroButtons: {
-    marginTop: "2rem",
-    display: "flex",
-    gap: "1rem",
-    justifyContent: isMobile ? "center" : "flex-start" as const,
-    flexWrap: "wrap" as const,
-  },
-  buttonPrimary: {
-    textDecoration: "none",
-    color: "white",
-    backgroundColor: theme.primary,
-    padding: "0.8rem 1.5rem",
-    borderRadius: "999px",
-    fontWeight: 700,
-    display: "inline-block",
-  },
-  buttonSecondary: {
-    textDecoration: "none",
-    color: theme.secondaryText,
-    backgroundColor: theme.secondary,
-    padding: "0.8rem 1.5rem",
-    borderRadius: "999px",
-    fontWeight: 700,
-    display: "inline-block",
-  },
-  socialLinksContainer: {
-    marginTop: "2rem",
-    display: "flex",
-    gap: "1.5rem",
-    justifyContent: isMobile ? "center" : "flex-start" as const,
-    flexWrap: "wrap" as const,
-  },
-  socialLink: { color: theme.subtleText, textDecoration: "none", fontWeight: 600, transition: "opacity .2s" },
-
-  heroImageContainer: {
-    flex: orientation === 'landscape' && isMobile ? 1 : 1,
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    opacity: 0,
-    transform: "scale(0.9)",
-    transition: "opacity .6s ease-out .2s, transform .6s ease-out .2s",
-    width: orientation === 'landscape' && isMobile ? "40%" : "auto",
-  },
-  heroImageLoaded: { opacity: 1, transform: "scale(1)" },
-  heroImage: {
-    width: isMobile ? 200 : isTablet ? 280 : 340,
-    height: isMobile ? 200 : isTablet ? 280 : 340,
-    borderRadius: "50%",
-    objectFit: "cover" as const,
-    border: `${isMobile ? 4 : 6}px solid ${theme.cardBg}`,
-    boxShadow: theme.id === "light" ? "0 10px 30px rgba(0,0,0,.08)" : "0 10px 30px rgba(0,0,0,.35)",
-  },
-
-  card: {
-    backgroundColor: theme.cardBg,
-    borderRadius: isMobile ? 12 : 16,
-    padding: isMobile ? "1.25rem" : isTablet ? "1.75rem" : "2rem",
-    boxShadow: theme.id === "light" ? "0 4px 12px rgba(0,0,0,.05)" : "0 4px 12px rgba(0,0,0,.25)",
-    transition: "transform .2s, box-shadow .2s",
-    height: "100%",
-    display: "flex",
-    flexDirection: "column" as const,
-  },
-  cardHover: {
-    transform: "translateY(-5px)",
-    boxShadow: theme.id === "light" ? "0 8px 22px rgba(0,0,0,.10)" : "0 8px 22px rgba(0,0,0,.35)",
-  },
-
-  skillsGrid: {
-    display: "grid",
-    gridTemplateColumns: isMobile 
-      ? "1fr" 
-      : isTablet 
-        ? "repeat(auto-fit, minmax(300px, 1fr))" 
-        : "repeat(4, 1fr)",
-    gap: isMobile ? "1rem" : isTablet ? "1.5rem" : "2rem",
-  },
-  skillTitle: { margin: 0, fontSize: "1.1rem" },
-  skillTags: { fontSize: "0.85rem", color: theme.subtleText, margin: "0.5rem 0" },
-  progressContainer: {
-    backgroundColor: theme.secondary,
-    borderRadius: 10,
-    height: 8,
-    width: "100%",
-    overflow: "hidden",
-  },
-  progressBar: { backgroundColor: theme.primary, height: "100%" },
-  progressText: { textAlign: "right" as const, fontSize: "0.8rem", color: theme.subtleText, marginTop: "0.5rem" },
-
-  projectsGrid: {
-    display: "grid",
-    gridTemplateColumns: isMobile 
-      ? "1fr" 
-      : isTablet 
-        ? "repeat(auto-fit, minmax(350px, 1fr))" 
-        : "repeat(3, 1fr)",
-    gap: isMobile ? "1rem" : isTablet ? "1.5rem" : "2rem",
-  },
-  projectTitle: { margin: 0 },
-  projectBlurb: { fontSize: "0.95rem", color: theme.subtleText },
-  projectPoints: { paddingLeft: 20, fontSize: "0.95rem", lineHeight: 1.55 },
-  pillsContainer: { display: "flex", flexWrap: "wrap" as const, gap: "0.5rem", marginTop: "1rem" },
-  pill: {
-    backgroundColor: theme.secondary,
-    color: theme.secondaryText,
-    padding: "0.35rem 0.8rem",
-    borderRadius: 999,
-    fontSize: "0.8rem",
-  },
-  projectLink: { 
-    display: "inline-block", 
-    marginTop: "auto", 
-    paddingTop: "1rem", 
-    fontWeight: 800, 
-    color: theme.primary, 
-    textDecoration: "none" 
-  },
-
-  expTitle: { margin: 0, fontSize: "1.2rem" },
-  expOrg: { margin: "0.2rem 0", color: theme.subtleText },
-  expPoints: { paddingLeft: 20, fontSize: "0.95rem", lineHeight: 1.55 },
-
-  eduDegree: { margin: 0, fontSize: "1.2rem" },
-  eduOrg: { margin: "0.2rem 0", color: theme.subtleText },
-  eduHighlights: { fontSize: "0.95rem" },
-
-  contactCard: {
-    display: "grid",
-    gridTemplateColumns: isMobile 
-      ? "1fr" 
-      : "repeat(auto-fit, minmax(280px, 1fr))",
-    gap: isMobile ? "1.5rem" : "2rem",
-  },
-  contactInfo: { display: "flex", flexDirection: "column" as const, gap: "1rem" },
-  contactLink: { color: theme.text, textDecoration: "none", wordBreak: "break-word" as const },
-  contactForm: { display: "flex", flexDirection: "column" as const, gap: "1rem" },
-  input: {
-    padding: "0.85rem 1rem",
-    borderRadius: 10,
-    border: `1px solid ${theme.borderColor}`,
-    backgroundColor: theme.cardBg,
-    color: theme.text,
-    outline: "none",
-  },
-  textarea: {
-    padding: "0.85rem 1rem",
-    borderRadius: 10,
-    border: `1px solid ${theme.borderColor}`,
-    fontFamily: "inherit",
-    backgroundColor: theme.cardBg,
-    color: theme.text,
-    outline: "none",
-  },
-
-  footer: {
-    textAlign: "center" as const,
-    padding: isMobile ? "1.5rem" : "2rem",
-    marginTop: "2rem",
-    borderTop: `1px solid ${theme.borderColor}`,
-    color: theme.subtleText,
-  },
-
-  scrollToTop: {
-    position: "fixed" as const,
-    bottom: isMobile ? 16 : 20,
-    right: isMobile ? 16 : 20,
-    backgroundColor: theme.primary,
-    color: "white",
-    border: "none",
-    borderRadius: "50%",
-    width: isMobile ? 44 : 50,
-    height: isMobile ? 44 : 50,
-    fontSize: isMobile ? 20 : 24,
-    cursor: "pointer",
-    opacity: 0,
-    transform: "translateY(100px)",
-    transition: "opacity .3s, transform .3s",
-    zIndex: 1000,
-  },
-  scrollToTopShow: { opacity: 1, transform: "translateY(0)" },
-});
+  return (
+    <div style={{
+      fontFamily: "'Inter', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif",
+      color: theme.text,
+      background: theme.bg,
+      minHeight: "100vh",
+      position: "relative",
+      transition: "background 0.4s ease, color 0.4s ease",
+    }}>
+      <AmbientBackground theme={theme} />
+      <Navbar themeName={themeName} setTheme={setThemeName} activeSection={activeSection} isMobile={isMobile} />
+      <div style={{ position: "relative", zIndex: 1 }}>
+        <Hero theme={theme} isMobile={isMobile} />
+        <main style={{ maxWidth: 1100, margin: "0 auto", padding: isMobile ? "0 1.2rem" : "0 2.5rem" }}>
+          <About theme={theme} isMobile={isMobile} />
+          <Skills theme={theme} isMobile={isMobile} />
+          <Projects theme={theme} isMobile={isMobile} />
+          <Experience theme={theme} isMobile={isMobile} />
+          <Education theme={theme} isMobile={isMobile} />
+          <Certifications theme={theme} isMobile={isMobile} />
+          <Contact theme={theme} isMobile={isMobile} />
+        </main>
+        <Footer theme={theme} />
+      </div>
+      <ScrollToTop show={scrollY > 400} theme={theme} />
+    </div>
+  );
+}
